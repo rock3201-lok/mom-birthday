@@ -1,0 +1,21 @@
+{
+  "name": "小羽的秘密生日沙龙 · 献给最爱的妈妈",
+  "short_name": "妈妈生日快乐",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#171320",
+  "theme_color": "#171320",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
