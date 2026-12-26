@@ -530,12 +530,12 @@
       '  transform: scale(0.98);',
       '}',
       '.mb-finale-embrace-thumb {',
-      '  width: 56px;',
-      '  height: 56px;',
-      '  border-radius: 50%;',
+      '  width: 84px;',
+      '  height: 84px;',
+      '  border-radius: 14px;',
       '  overflow: hidden;',
       '  border: 2px solid var(--champagne, #e3bc72);',
-      '  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);',
+      '  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);',
       '  flex-shrink: 0;',
       '}',
       '.mb-finale-embrace-thumb img {',
@@ -1068,11 +1068,16 @@
     return Math.max(min, Math.min(max, val));
   }
 
+  function formatRecipientAddress(recipient) {
+    var r = (recipient || '最爱的妈妈').trim();
+    return /^(亲爱|最爱|敬爱|心爱|挚爱)/.test(r) ? r : ('亲爱的' + r);
+  }
+
   function buildCueCards(recipient, customNote) {
     var cards = [
       {
         enLead: 'Shhh... For My Dearest Mom',
-        text: '嘘……亲爱的' + recipient + '，先别惊讶，这是小羽没忍住等到正日子、偷偷为你提前准备的生日惊喜 ✨'
+        text: '嘘……' + formatRecipientAddress(recipient) + '，先别惊讶，这是小羽没忍住等到正日子、偷偷为你提前准备的生日惊喜 ✨'
       },
       {
         enLead: 'Forever 18 in My Eyes',
@@ -2013,7 +2018,7 @@
 
       var salutation = document.createElement('h3');
       salutation.className = 'mb-finale-salutation';
-      salutation.textContent = '亲爱的' + recipient + '：';
+      salutation.textContent = formatRecipientAddress(recipient) + '：';
 
       var letterBody = document.createElement('div');
       letterBody.className = 'mb-finale-letter-body';
