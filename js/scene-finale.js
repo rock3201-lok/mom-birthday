@@ -511,31 +511,33 @@
       '.mb-finale-embrace-card {',
       '  display: flex;',
       '  align-items: center;',
-      '  gap: 12px;',
+      '  gap: 14px;',
       '  width: 100%;',
-      '  padding: 8px 12px;',
-      '  border-radius: 16px;',
-      '  background: rgba(251, 247, 240, 0.1);',
-      '  border: 1px solid rgba(227, 188, 114, 0.38);',
+      '  padding: 10px 14px;',
+      '  border-radius: 18px;',
+      '  background: linear-gradient(135deg, rgba(251, 247, 240, 0.16) 0%, rgba(227, 188, 114, 0.14) 100%);',
+      '  border: 1.5px solid rgba(227, 188, 114, 0.58);',
+      '  box-shadow: 0 8px 20px rgba(8, 5, 16, 0.32);',
       '  color: #fff9ef;',
       '  text-align: left;',
       '  cursor: pointer;',
       '  touch-action: manipulation;',
-      '  transition: background 0.18s ease, transform 0.14s ease;',
+      '  transition: background 0.18s ease, transform 0.14s ease, border-color 0.18s ease;',
       '}',
       '.mb-finale-embrace-card:hover {',
-      '  background: rgba(251, 247, 240, 0.16);',
+      '  background: linear-gradient(135deg, rgba(251, 247, 240, 0.22) 0%, rgba(227, 188, 114, 0.22) 100%);',
+      '  border-color: var(--champagne, #e3bc72);',
       '}',
       '.mb-finale-embrace-card:active {',
       '  transform: scale(0.98);',
       '}',
       '.mb-finale-embrace-thumb {',
-      '  width: 84px;',
-      '  height: 84px;',
-      '  border-radius: 14px;',
+      '  width: 102px;',
+      '  height: 102px;',
+      '  border-radius: 15px;',
       '  overflow: hidden;',
       '  border: 2px solid var(--champagne, #e3bc72);',
-      '  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);',
+      '  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);',
       '  flex-shrink: 0;',
       '}',
       '.mb-finale-embrace-thumb img {',
@@ -976,17 +978,57 @@
       '  margin-top: 14px;',
       '}',
       '.mb-finale-portrait-modal {',
-      '  width: min(440px, 100%);',
+      '  width: min(640px, 100%);',
       '  text-align: center;',
-      '  padding: 20px;',
+      '  padding: 20px 20px 18px;',
       '}',
-      '.mb-finale-portrait-modal img {',
+      '.mb-finale-portrait-modal img.mb-finale-album-hero {',
       '  width: 100%;',
-      '  max-height: 54dvh;',
-      '  object-fit: cover;',
+      '  max-height: 50dvh;',
+      '  object-fit: contain;',
+      '  background: #fdf9f2;',
       '  border-radius: 18px;',
       '  border: 2px solid var(--gold-foil, #c89b48);',
       '  box-shadow: 0 12px 28px rgba(24, 15, 18, 0.24);',
+      '}',
+      '.mb-finale-album-thumbs {',
+      '  display: flex;',
+      '  justify-content: center;',
+      '  gap: 6px;',
+      '  margin: 10px 0 8px;',
+      '  flex-wrap: wrap;',
+      '}',
+      '.mb-finale-album-thumb {',
+      '  width: 44px;',
+      '  height: 44px;',
+      '  padding: 0;',
+      '  border-radius: 10px;',
+      '  overflow: hidden;',
+      '  border: 2px solid rgba(200, 155, 72, 0.34);',
+      '  background: #fff;',
+      '  cursor: pointer;',
+      '  opacity: 0.68;',
+      '  transition: all 0.16s ease;',
+      '}',
+      '.mb-finale-album-thumb.is-active {',
+      '  opacity: 1;',
+      '  border-color: var(--camellia, #c86b74);',
+      '  transform: scale(1.08);',
+      '  box-shadow: 0 4px 10px rgba(156, 70, 80, 0.28);',
+      '}',
+      '.mb-finale-album-thumb img {',
+      '  width: 100%;',
+      '  height: 100%;',
+      '  object-fit: cover;',
+      '  display: block;',
+      '}',
+      '.mb-finale-album-nav {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  gap: 8px;',
+      '  flex-wrap: wrap;',
+      '  margin-top: 8px;',
       '}'
     ].join('\n');
     document.head.appendChild(style);
@@ -1663,7 +1705,37 @@
       }, 7800);
     }
 
-    function openPortraitModal() {
+    function buildComicAlbumPages() {
+      var pages = [
+        {
+          title: '生日的山茶花拥抱',
+          kicker: 'COMIC ALBUM 1 / 7 · 生日主画',
+          src: assetUrl('keepsakeEmbrace', 'assets/keepsake-embrace.jpg'),
+          line: '“只要靠在妈妈温暖的怀里，每一天都像盛开着山茶花的春天。妈妈生日快乐！”'
+        }
+      ];
+      var mems = (MB.art && Array.isArray(MB.art.MEMORY_META)) ? MB.art.MEMORY_META : [];
+      // Put m3 (Sky Tower Journey from real photo!) right as Page 2 so Mom sees it immediately!
+      var ordered = [];
+      for (var i = 0; i < mems.length; i++) {
+        if (mems[i].id === 'm3') ordered.unshift(mems[i]);
+        else ordered.push(mems[i]);
+      }
+      for (var j = 0; j < ordered.length; j++) {
+        pages.push({
+          title: ordered[j].title,
+          kicker: 'COMIC ALBUM ' + (j + 2) + ' / ' + (ordered.length + 1) + ' · ' + (ordered[j].caption || '').trim(),
+          src: ordered[j].src,
+          line: '“' + ordered[j].xiaoyuLine + '”'
+        });
+      }
+      return pages;
+    }
+
+    function openPortraitModal(initialIdx) {
+      var pages = buildComicAlbumPages();
+      var idx = typeof initialIdx === 'number' ? clamp(initialIdx, 0, pages.length - 1) : 0;
+
       var card = document.createElement('div');
       card.className = 'mb-card mb-finale-portrait-modal';
       card.setAttribute('role', 'dialog');
@@ -1671,38 +1743,104 @@
 
       var kicker = document.createElement('div');
       kicker.className = 'mb-kicker';
-      kicker.textContent = 'MAISON XIAOYU · HEIRLOOM PORTRAIT';
 
       var title = document.createElement('h3');
       title.className = 'mb-serif-title';
-      title.style.margin = '4px 0 12px';
-      title.style.fontSize = '1.15rem';
-      title.textContent = '小羽给妈妈的生日拥抱';
+      title.style.margin = '4px 0 10px';
+      title.style.fontSize = '1.16rem';
 
       var img = document.createElement('img');
-      img.src = assetUrl('keepsakeEmbrace', 'assets/keepsake-embrace.jpg');
-      img.alt = '小羽给妈妈的生日拥抱';
+      img.className = 'mb-finale-album-hero';
 
       var caption = document.createElement('p');
-      caption.style.margin = '12px 0 14px';
+      caption.style.margin = '10px 0 6px';
       caption.style.fontSize = '0.88rem';
       caption.style.color = 'var(--ink-soft, #6e615d)';
-      caption.textContent = '“只要靠在妈妈温暖的怀里，每一天都像盛开着山茶花的春天。”';
+
+      var thumbsRow = document.createElement('div');
+      thumbsRow.className = 'mb-finale-album-thumbs';
+      var thumbBtns = [];
+
+      function renderPage() {
+        var cur = pages[idx];
+        kicker.textContent = cur.kicker;
+        title.textContent = cur.title;
+        img.src = cur.src;
+        img.alt = cur.title;
+        caption.textContent = cur.line;
+        for (var t = 0; t < thumbBtns.length; t++) {
+          thumbBtns[t].classList.toggle('is-active', t === idx);
+        }
+      }
+
+      for (var p = 0; p < pages.length; p++) {
+        (function (pIndex) {
+          var tb = document.createElement('button');
+          tb.type = 'button';
+          tb.className = 'mb-finale-album-thumb';
+          var ti = document.createElement('img');
+          ti.src = pages[pIndex].src;
+          ti.alt = pages[pIndex].title;
+          tb.appendChild(ti);
+          tb.addEventListener('click', function () {
+            idx = pIndex;
+            sfx('cardFlip');
+            renderPage();
+          });
+          thumbBtns.push(tb);
+          thumbsRow.appendChild(tb);
+        })(p);
+      }
+
+      var nav = document.createElement('div');
+      nav.className = 'mb-finale-album-nav';
+
+      var prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'mb-btn';
+      prevBtn.style.minHeight = '42px';
+      prevBtn.style.padding = '7px 15px';
+      prevBtn.textContent = '← 上一幅';
+      prevBtn.addEventListener('click', function () {
+        idx = (idx - 1 + pages.length) % pages.length;
+        sfx('cardFlip');
+        renderPage();
+      });
+
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'mb-btn mb-btn-camellia';
+      nextBtn.style.minHeight = '42px';
+      nextBtn.style.padding = '7px 16px';
+      nextBtn.textContent = '下一幅漫画 →';
+      nextBtn.addEventListener('click', function () {
+        idx = (idx + 1) % pages.length;
+        sfx('cardFlip');
+        renderPage();
+      });
 
       var closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'mb-btn mb-btn-gold';
+      closeBtn.style.minHeight = '42px';
+      closeBtn.style.padding = '7px 16px';
       closeBtn.textContent = '珍藏收好 ✨';
       closeBtn.addEventListener('click', function () {
         sfx('tap');
         closeActiveModal();
       });
 
+      nav.appendChild(prevBtn);
+      nav.appendChild(nextBtn);
+      nav.appendChild(closeBtn);
+
+      renderPage();
       card.appendChild(kicker);
       card.appendChild(title);
       card.appendChild(img);
       card.appendChild(caption);
-      card.appendChild(closeBtn);
+      card.appendChild(thumbsRow);
+      card.appendChild(nav);
       mountModal(card);
     }
 
@@ -1950,10 +2088,10 @@
       var embraceMeta = document.createElement('div');
       var embraceTitle = document.createElement('div');
       embraceTitle.className = 'mb-finale-embrace-title';
-      embraceTitle.textContent = '小羽给妈妈的生日拥抱';
+      embraceTitle.textContent = '🎨 小羽与妈妈的专属漫画纪念册';
       var embraceSub = document.createElement('div');
       embraceSub.className = 'mb-finale-embrace-sub';
-      embraceSub.textContent = '山茶花纪念水彩画 · 轻点放大欣赏';
+      embraceSub.textContent = '含「生日拥抱」与「云端玻璃塔牵手」等 7 幅手绘漫画 · 轻点翻阅 →';
       embraceMeta.appendChild(embraceTitle);
       embraceMeta.appendChild(embraceSub);
 
