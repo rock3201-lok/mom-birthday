@@ -8,7 +8,7 @@
   var STORAGE_KEY = 'xiaoyu-mom-birthday-2026-v1';
   MB.STORAGE_KEY = STORAGE_KEY;
 
-  var VALID_SCENES = ['prologue', 'hub', 'bouquet', 'cake', 'melody', 'finale'];
+  var VALID_SCENES = ['lite', 'prologue', 'hub', 'bouquet', 'cake', 'melody', 'finale'];
   var CHARM_KEYS = ['bouquet', 'cake', 'melody'];
   var VOUCHER_KEYS = ['massage', 'hug', 'homework', 'teatime'];
   var VALID_VESSELS = ['celadon', 'silk', 'hatbox'];
@@ -86,8 +86,110 @@
     '  display: none;',
     '}',
     '.mb-topbar.is-prologue .mb-brand-btn,',
+    '.mb-topbar.is-prologue .mb-lite-switch-btn,',
     '.mb-topbar.is-prologue .mb-jukebox {',
     '  pointer-events: auto;',
+    '}',
+    '.mb-topbar.is-lite .mb-topbar-center {',
+    '  display: none !important;',
+    '}',
+    '.mb-brand-btn,',
+    '.mb-charm-chip,',
+    '.mb-card-jump-btn {',
+    '  white-space: nowrap;',
+    '  flex-shrink: 0;',
+    '}',
+    '.mb-full-mode-btn {',
+    '  display: inline-flex;',
+    '  align-items: center;',
+    '  gap: 6px;',
+    '  min-height: 38px;',
+    '  padding: 6px 15px;',
+    '  border-radius: 999px;',
+    '  border: 1px solid rgba(227, 188, 114, 0.58);',
+    '  background: linear-gradient(135deg, rgba(227, 188, 114, 0.24) 0%, rgba(200, 107, 116, 0.26) 100%);',
+    '  color: #fffaf0;',
+    '  font-family: var(--font-sans);',
+    '  font-size: 0.83rem;',
+    '  font-weight: 700;',
+    '  letter-spacing: 0.02em;',
+    '  white-space: nowrap;',
+    '  flex-shrink: 0;',
+    '  cursor: pointer;',
+    '  touch-action: manipulation;',
+    '  box-shadow: 0 4px 14px rgba(10, 7, 16, 0.28), inset 0 1px 0 rgba(255, 250, 236, 0.22);',
+    '  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;',
+    '}',
+    '.mb-full-mode-btn:hover {',
+    '  background: linear-gradient(135deg, rgba(227, 188, 114, 0.36) 0%, rgba(200, 107, 116, 0.38) 100%);',
+    '  border-color: rgba(244, 217, 155, 0.88);',
+    '  box-shadow: 0 6px 18px rgba(227, 188, 114, 0.26);',
+    '  transform: translateY(-1px);',
+    '}',
+    '.mb-full-mode-btn:active {',
+    '  transform: scale(0.97);',
+    '}',
+    '.mb-lite-switch-btn {',
+    '  display: inline-flex;',
+    '  align-items: center;',
+    '  gap: 5px;',
+    '  min-height: 36px;',
+    '  padding: 5px 13px;',
+    '  border-radius: 999px;',
+    '  border: 1px solid rgba(227, 188, 114, 0.52);',
+    '  background: linear-gradient(135deg, rgba(227, 188, 114, 0.22) 0%, rgba(251, 247, 240, 0.12) 100%);',
+    '  color: #fff8eb;',
+    '  font-family: var(--font-sans);',
+    '  font-size: 0.81rem;',
+    '  font-weight: 700;',
+    '  letter-spacing: 0.02em;',
+    '  white-space: nowrap;',
+    '  flex-shrink: 0;',
+    '  cursor: pointer;',
+    '  touch-action: manipulation;',
+    '  box-shadow: 0 3px 10px rgba(10, 7, 16, 0.24);',
+    '  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;',
+    '}',
+    '.mb-lite-switch-btn:hover {',
+    '  background: linear-gradient(135deg, rgba(227, 188, 114, 0.34) 0%, rgba(251, 247, 240, 0.20) 100%);',
+    '  border-color: var(--champagne);',
+    '  transform: translateY(-1px);',
+    '}',
+    '.mb-lite-switch-btn:active {',
+    '  transform: scale(0.97);',
+    '}',
+    '@media (max-width: 1120px) {',
+    '  .mb-brand-btn span.mb-brand-sub {',
+    '    display: none;',
+    '  }',
+    '  .mb-topbar:not(.is-lite) .mb-brand-btn {',
+    '    padding: 6px 11px;',
+    '    font-size: 0.86rem;',
+    '  }',
+    '  .mb-lite-switch-btn {',
+    '    padding: 5px 11px;',
+    '    font-size: 0.78rem;',
+    '  }',
+    '  .mb-topbar:not(.is-lite) .mb-jukebox-meta {',
+    '    max-width: 102px;',
+    '  }',
+    '}',
+    '@media (max-width: 540px) {',
+    '  .mb-topbar {',
+    '    padding-left: calc(10px + env(safe-area-inset-left, 0px));',
+    '    padding-right: calc(10px + env(safe-area-inset-right, 0px));',
+    '    gap: 6px;',
+    '  }',
+    '  .mb-brand-btn {',
+    '    padding: 5px 10px;',
+    '    font-size: 0.8rem;',
+    '    gap: 5px;',
+    '  }',
+    '  .mb-full-mode-btn,',
+    '  .mb-lite-switch-btn {',
+    '    padding: 5px 10px;',
+    '    font-size: 0.75rem;',
+    '  }',
     '}',
     '.mb-brand-star {',
     '  color: var(--champagne);',
@@ -389,7 +491,7 @@
       recipient: DEFAULT_RECIPIENT,
       sender: DEFAULT_SENDER,
       customNote: '',
-      currentScene: 'prologue',
+      currentScene: 'lite',
       envelopeOpened: false,
       candlesBlown: false,
       charms: {
@@ -405,7 +507,7 @@
       },
       wishesLaunched: 0,
       muted: false,
-      currentTrack: 'la_vie_en_rose',
+      currentTrack: 'birthday_nocturne',
       bouquetDesign: {
         vessel: 'celadon',
         stems: [],
@@ -998,15 +1100,26 @@
   function updateTopbarUI() {
     if (!shellRefs) return;
 
-    var scene = (MB.state && MB.state.currentScene) || 'prologue';
+    var scene = (MB.state && MB.state.currentScene) || 'lite';
     var opened = Boolean(MB.state && MB.state.envelopeOpened);
+    var isLite = scene === 'lite';
     var isPrologue = scene === 'prologue';
     var inBoutiqueOrFinale =
       scene === 'bouquet' || scene === 'cake' || scene === 'melody' || scene === 'finale';
 
-    shellRefs.topbar.className = isPrologue ? 'mb-topbar is-prologue' : 'mb-topbar';
-    shellRefs.brandBtn.hidden = isPrologue && !opened;
-    shellRefs.brandSub.hidden = !inBoutiqueOrFinale;
+    shellRefs.topbar.className = isLite
+      ? 'mb-topbar is-lite'
+      : isPrologue
+      ? 'mb-topbar is-prologue'
+      : 'mb-topbar';
+    shellRefs.brandBtn.hidden = !isLite && isPrologue && !opened;
+    shellRefs.brandTitle.textContent = isLite
+      ? '小羽献给妈妈的生日贺卡'
+      : '小羽的秘密生日沙龙';
+    shellRefs.brandSub.hidden = isLite || !inBoutiqueOrFinale;
+    shellRefs.liteSwitchBtn.hidden = isLite;
+    shellRefs.charmBar.hidden = isLite || isPrologue;
+    shellRefs.fullModeBtn.hidden = !isLite;
 
     for (var i = 0; i < CHARM_KEYS.length; i++) {
       var key = CHARM_KEYS[i];
@@ -1072,6 +1185,7 @@
       'aria-hidden': 'true'
     });
 
+    var brandTitle = MB.el('span', { class: 'mb-brand-title' }, '小羽献给妈妈的生日贺卡');
     var brandSub = MB.el('span', { class: 'mb-brand-sub', hidden: true }, '· 回长廊');
     var brandBtn = MB.el(
       'button',
@@ -1081,12 +1195,53 @@
         onClick: function () {
           unlockAudioAndSync(true);
           callAudio('sfx', 'tap');
+          if (MB.state && MB.state.currentScene === 'lite') {
+            if (shellRefs && shellRefs.sceneRoot && 'scrollTop' in shellRefs.sceneRoot) {
+              shellRefs.sceneRoot.scrollTop = 0;
+            }
+            return;
+          }
           MB.go(MB.state.envelopeOpened ? 'hub' : 'prologue');
         }
       },
       MB.el('span', { class: 'mb-brand-star', 'aria-hidden': 'true' }, '✦'),
-      MB.el('span', null, '小羽的秘密生日沙龙'),
+      brandTitle,
       brandSub
+    );
+
+    var liteSwitchBtn = MB.el(
+      'button',
+      {
+        type: 'button',
+        class: 'mb-lite-switch-btn',
+        hidden: true,
+        title: '一键切回极简大图生日贺卡版',
+        onClick: function () {
+          unlockAudioAndSync(false);
+          callAudio('sfx', 'tap');
+          MB.go('lite');
+        }
+      },
+      '🖼️ 极简贺卡版'
+    );
+
+    var fullModeBtn = MB.el(
+      'button',
+      {
+        type: 'button',
+        class: 'mb-full-mode-btn',
+        title: '进入秘密花园长廊体验插花、做蛋糕与时光八音盒',
+        onClick: function () {
+          unlockAudioAndSync(true);
+          callAudio('sfx', 'tap');
+          if (!MB.state.envelopeOpened) {
+            MB.state.envelopeOpened = true;
+            MB.saveState();
+          }
+          MB.go('hub');
+        }
+      },
+      '🎠 完整互动游戏版'
     );
 
     var charmChips = {};
@@ -1239,9 +1394,9 @@
     var topbar = MB.el(
       'header',
       { class: 'mb-topbar' },
-      MB.el('div', { class: 'mb-topbar-left' }, brandBtn),
+      MB.el('div', { class: 'mb-topbar-left' }, brandBtn, liteSwitchBtn),
       MB.el('div', { class: 'mb-topbar-center' }, charmBar),
-      MB.el('div', { class: 'mb-topbar-right' }, jukebox)
+      MB.el('div', { class: 'mb-topbar-right' }, fullModeBtn, jukebox)
     );
 
     var sceneRoot = MB.el('main', { id: 'scene-root' });
@@ -1261,7 +1416,11 @@
       ambientCanvas: ambientCanvas,
       topbar: topbar,
       brandBtn: brandBtn,
+      brandTitle: brandTitle,
       brandSub: brandSub,
+      liteSwitchBtn: liteSwitchBtn,
+      fullModeBtn: fullModeBtn,
+      charmBar: charmBar,
       charmChips: charmChips,
       cardJumpBtn: cardJumpBtn,
       jukebox: jukebox,
@@ -1561,7 +1720,7 @@
   };
 
   MB.go = function go(sceneName) {
-    var target = VALID_SCENES.indexOf(sceneName) !== -1 ? sceneName : 'hub';
+    var target = VALID_SCENES.indexOf(sceneName) !== -1 ? sceneName : 'lite';
 
     if (typeof MB._cleanup === 'function') {
       try {
@@ -1572,6 +1731,12 @@
     removeElementsByClass('mb-charm-award-backdrop');
 
     MB.state.currentScene = target;
+    if (target === 'lite') {
+      MB.state.currentTrack = 'birthday_nocturne';
+      if (MB._audioUnlocked && !isAudioMuted()) {
+        callAudio('playTrack', 'birthday_nocturne', 700);
+      }
+    }
     MB.saveState();
     updateTopbarUI();
 
@@ -2171,6 +2336,7 @@
         var fromParam = params.get('from');
         var msgParam = params.get('msg');
         var sceneParam = params.get('scene');
+        var modeParam = params.get('mode');
 
         if (toParam && toParam.trim()) {
           saved.recipient = toParam.trim();
@@ -2186,12 +2352,20 @@
         }
         if (sceneParam && VALID_SCENES.indexOf(sceneParam) !== -1) {
           requestedScene = sceneParam;
+        } else if (modeParam === 'full') {
+          requestedScene = saved.envelopeOpened ? 'hub' : 'prologue';
         }
       }
     } catch (_err) {}
 
+    var initialScene = requestedScene || 'lite';
+    saved.currentScene = initialScene;
+    if (initialScene === 'lite') {
+      saved.currentTrack = 'birthday_nocturne';
+    }
+
     MB.state = saved;
-    if (dirtyFromParams) {
+    if (dirtyFromParams || initialScene === 'lite') {
       MB.saveState();
     }
 
@@ -2205,14 +2379,15 @@
 
     if (MB.art && typeof MB.art.preload === 'function') {
       MB.art.preload([
-        'bgPrologue',
+        'keepsakeEmbrace',
+        'memory3',
         'waxSeal',
+        'bgPrologue',
         'xiaoyuHost',
         'bgArcade',
         'charmBouquet',
         'charmCake',
-        'charmMelody',
-        'keepsakeEmbrace'
+        'charmMelody'
       ]);
     }
 
@@ -2238,7 +2413,7 @@
     if (globalUnlockHandler && typeof root.removeEventListener === 'function') {
       root.removeEventListener('pointerdown', globalUnlockHandler, true);
     }
-    if (MB.state.envelopeOpened || (requestedScene && requestedScene !== 'prologue')) {
+    if (initialScene !== 'prologue' || MB.state.envelopeOpened) {
       globalUnlockHandler = function () {
         if (typeof root.removeEventListener === 'function') {
           root.removeEventListener('pointerdown', globalUnlockHandler, true);
@@ -2251,7 +2426,7 @@
             if (!isAudioMuted() && !callAudio('isPlaying')) {
               var activeScene = MB.state && MB.state.currentScene;
               var fallbackTrack =
-                activeScene === 'finale'
+                activeScene === 'finale' || activeScene === 'lite'
                   ? 'birthday_nocturne'
                   : activeScene === 'bouquet' || activeScene === 'melody'
                   ? 'flower_waltz'
@@ -2273,7 +2448,6 @@
       }
     }
 
-    var initialScene = requestedScene || (MB.state.envelopeOpened ? 'hub' : 'prologue');
     MB.go(initialScene);
   };
 })();

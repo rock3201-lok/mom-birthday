@@ -8,7 +8,7 @@
   var root = typeof window !== 'undefined' ? window : globalThis;
   var MB = (root.MB = root.MB || {});
 
-  var V = '?v=20261227b';
+  var V = '?v=20261227c';
   var ASSETS = {
     bgPrologue: 'assets/bg-prologue-desk.jpg' + V,
     bgArcade: 'assets/bg-salon-arcade.jpg' + V,
